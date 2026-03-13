@@ -8,12 +8,21 @@ import crypto from "crypto";
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session?.user?.id || !session.user.email) {
-      return new Response("Unauthorized", { status: 401 });
+    
+    if (!session) {
+      console.log("Verification Send Error: No session found.");
+      return new Response("Unauthorized: No session", { status: 401 });
+    }
+
+    if (!session.user?.id || !session.user.email) {
+      console.log("Verification Send Error: Session found but user data missing.", session.user);
+      return new Response("Unauthorized: Missing user data", { status: 401 });
     }
 
     const userId = session.user.id;
     const email = session.user.email;
+
+    console.log(`Attempting to send verification email to: ${email}`);
 
     // Check if already verified
     const user = await prisma.user.findUnique({
@@ -21,6 +30,7 @@ export async function POST(req: NextRequest) {
     });
 
     if (user?.emailVerified) {
+      console.log(`User ${email} is already verified.`);
       return NextResponse.json({ message: "Email already verified" }, { status: 400 });
     }
 
@@ -37,8 +47,10 @@ export async function POST(req: NextRequest) {
       }
     });
 
+    console.log(`Token generated for ${email}, calling sendVerificationEmail...`);
     // Send Email
     await sendVerificationEmail(email, token);
+    console.log(`Verification email successfully sent to ${email}`);
 
     return NextResponse.json({ message: "Verification email sent" });
   } catch (error) {
