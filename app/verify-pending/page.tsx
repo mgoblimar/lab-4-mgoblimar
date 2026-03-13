@@ -1,13 +1,22 @@
 "use client";
 
 import { useSession, signOut } from "next-auth/react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { toast } from "sonner";
 
 export default function VerifyPendingPage() {
   const { data: session } = useSession();
   const [isResending, setIsResending] = useState(false);
+  const router = useRouter();
+
+  // Auto-redirect if already verified
+  useEffect(() => {
+    if (session?.user && (session.user as any).emailVerified) {
+      router.push("/dashboard");
+    }
+  }, [session, router]);
 
   const resendEmail = async () => {
     setIsResending(true);
