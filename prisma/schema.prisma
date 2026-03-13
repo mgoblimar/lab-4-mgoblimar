@@ -14,8 +14,10 @@ model User {
   id            String    @id @default(cuid())
   name          String?
   email         String?   @unique
-  password      String?   // added for credentials provider
+  password      String?
   emailVerified DateTime?
+  verificationToken       String?   @unique
+  verificationTokenExpiry DateTime?
   icon          String?
   image         String?
   birthDate     DateTime?
@@ -26,13 +28,34 @@ model User {
   Session       Session[]
 
   categories    Category[]   
+  products      Product[]
 }
 
 model Category {
   id        String   @id @default(cuid())
   name      String
+  image     String?
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  products   Product[]
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  description String?
+  price     Float?
+  stock     Int
+  image     String?
+  images    String[] @default([])
+  
+  categoryId String 
+  category   Category @relation(fields: [categoryId], references:[id], onDelete: Cascade)
+  
+  userId    String
+  user      User     @relation(fields:[userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
