@@ -7,62 +7,121 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DIRECT_URL")
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String?   @unique
-  password      String?
-  emailVerified DateTime?
+  id                      Int       @id @default(autoincrement())
+  name                    String?
+  email                   String    @unique
+  password                String?
+  emailVerified           DateTime?
   verificationToken       String?   @unique
   verificationTokenExpiry DateTime?
-  icon          String?
-  image         String?
-  birthDate     DateTime?
-  tel           String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  Account       Account[]
-  Session       Session[]
-
-  categories    Category[]   
-  products      Product[]
+  icon                    String?
+  image                   String?
+  birthDate               DateTime?
+  tel                     String?
+  updatedAt               DateTime  @updatedAt
+  createdAt               DateTime  @default(now())
+  Account                 Account[]
+  Session                 Session[]
+  categories              Category[]
+  products                Product[]
+  orders                  Order[]
+  cart                    Cart?
+  reviews                 Review[]
 }
 
 model Category {
-  id        String   @id @default(cuid())
+  id        Int       @id @default(autoincrement())
   name      String
   image     String?
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  products   Product[]
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
 }
 
 model Product {
-  id        String   @id @default(cuid())
-  name      String
+  id          Int         @id @default(autoincrement())
+  name        String
   description String?
-  price     Float?
-  stock     Int
-  image     String?
-  images    String[] @default([])
-  
-  categoryId String 
-  category   Category @relation(fields: [categoryId], references:[id], onDelete: Cascade)
-  
-  userId    String
-  user      User     @relation(fields:[userId], references: [id], onDelete: Cascade)
+  price       Decimal?    @db.Decimal(10, 2)
+  stock       Int         @default(0)
+  image       String?
+  images      String[]    @default([])
+  isFeatured  Boolean     @default(false)
+  isOnSale    Boolean     @default(false)
+  isNew       Boolean     @default(false)
+  updatedAt   DateTime    @updatedAt
+  createdAt   DateTime    @default(now())
+  categoryId  Int?
+  category    Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  userId      Int?
+  user        User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  orderItems  OrderItem[]
+  cartItems   CartItem[]
+  reviews     Review[]
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int
+  comment   String?
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model Cart {
+  id        Int        @id @default(autoincrement())
+  userId    Int        @unique
+  user      User       @relation(fields: [userId], references: [id])
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+}
+
+model CartItem {
+  id        Int     @id @default(autoincrement())
+  cartId    Int
+  productId Int
+  quantity  Int     @default(1)
+  cart      Cart    @relation(fields: [cartId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  userId    Int
+  total     Decimal     @db.Decimal(10, 2)
+  status    String      @default("pending")
+  createdAt DateTime    @default(now())
+  user      User        @relation(fields: [userId], references: [id])
+  items     OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  price     Decimal @db.Decimal(10, 2)
+  order     Order   @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
 }
 
 model Account {
-  id                 String  @id @default(cuid())
-  userId             String  @map("user_id")
+  id                 Int     @id @default(autoincrement())
+  userId             Int     @map("user_id")
   type               String
   provider           String
   providerAccountId  String  @map("provider_account_id")
@@ -81,9 +140,9 @@ model Account {
 }
 
 model Session {
-  id           String   @id @default(cuid())
+  id           Int      @id @default(autoincrement())
   sessionToken String   @unique @map("session_token")
-  userId       String   @map("user_id")
+  userId       Int      @map("user_id")
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

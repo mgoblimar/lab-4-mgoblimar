@@ -7,9 +7,9 @@ import { supabase } from "@/lib/supabase";
 import ProductGallery from "./ProductGallery";
 
 interface Product {
-  id: string;
+  id: number;
   name: string;
-  categoryId: string;
+  categoryId: number;
   description?: string | null;
   price?: number | null;
   stock?: number | null;

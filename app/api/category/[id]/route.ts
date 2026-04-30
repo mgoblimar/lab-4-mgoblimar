@@ -14,9 +14,12 @@ export async function DELETE(
     if (!session?.user?.id)
       return new Response("Unauthorized", { status: 401 });
 
+    const numericId = parseInt(id);
+    const userId = parseInt(session.user.id as string);
+
     // 1. Fetch category to get the name for the storage path
     const category = await prisma.category.findUnique({
-      where: { id, userId: session.user.id }
+      where: { id: numericId, userId }
     });
 
     if (category) {
@@ -38,8 +41,8 @@ export async function DELETE(
     // 4. Delete from database
     await prisma.category.delete({
       where: {
-        id: id,
-        userId: session.user.id,
+        id: numericId,
+        userId,
       },
     });
     return new Response(null, { status: 204 });

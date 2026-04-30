@@ -22,9 +22,9 @@ export async function POST(req: NextRequest){
                 image: image || (images && images.length > 0 ? images[0] : null),
                 images: images || [],
                 price: price ? parseFloat(price) : null,
-                stock: stock ? parseInt(stock) : 0, // Default to 0 if not provided
-                categoryId,
-                userId: session.user.id
+                stock: stock ? parseInt(stock) : 0,
+                categoryId: parseInt(categoryId),
+                userId: parseInt(session.user.id as string),
             }
         })
 
@@ -41,7 +41,7 @@ export async function GET(){
    if(!session?.user?.id) return new Response('Unauthorized', {status: 401})
    
    const products = await prisma.product.findMany({
-    where: {userId: session.user.id },
+    where: { userId: parseInt(session.user.id as string) },
     include: { category: true }
    })
    return NextResponse.json(products)

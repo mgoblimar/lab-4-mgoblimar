@@ -1,0 +1,24 @@
+version: '3.8'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Alternative compose file: use a remote Supabase project instead of local pg
+#
+# Usage:
+#   1. Create a NEW Supabase project (NOT the one lab-5 uses).
+#   2. Put DATABASE_URL and DIRECT_URL in .env.docker
+#   3. Run: docker compose -f docker-compose.supabase.yml up --build
+#
+# First run will `prisma db push` and create all tables in your new Supabase.
+# ══════════════════════════════════════════════════════════════════════════════
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lab4-mgoblimar
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.docker     # must contain DATABASE_URL + DIRECT_URL pointing at Supabase
+    restart: unless-stopped

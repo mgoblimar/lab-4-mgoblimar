@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     });
 
     // ✅ Set cookie (user id stored)
-    response.cookies.set("session", user.id, {
+    response.cookies.set("session", String(user.id), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       maxAge: 60 * 60 * 24, // 1 day

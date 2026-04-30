@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/tooltip";
 
 interface Product {
-  id: string;
+  id: number;
   name: string;
-  categoryId: string;
+  categoryId: number;
   description?: string | null;
   price?: number | null;
   stock?: number | null;
@@ -23,7 +23,7 @@ interface Product {
 }
 
 interface Category {
-  id: string;
+  id: number;
   name: string;
   products: Product[];
 }
@@ -31,10 +31,10 @@ interface Category {
 interface CategoryCardProps {
   category: Category;
   isDynamic: boolean;
-  onCategoryDeleted: (id: string) => void;
-  onProductAdded: (categoryId: string, product: any) => void;
-  onProductDeleted: (categoryId: string, productId: string) => void;
-  onProductUpdated?: (categoryId: string, updatedProduct: Product) => void;
+  onCategoryDeleted: (id: number) => void;
+  onProductAdded: (categoryId: number, product: any) => void;
+  onProductDeleted: (categoryId: number, productId: number) => void;
+  onProductUpdated?: (categoryId: number, updatedProduct: Product) => void;
 }
 
 export default function CategoryCard({

@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
         image,
         user: {
           connect: {
-            id: session.user.id,
+            id: parseInt(session.user.id as string),
           },
         },
       },
@@ -46,7 +46,7 @@ export async function GET() {
 
     const categories = await prisma.category.findMany({
       where: {
-        userId: session.user.id,
+        userId: parseInt(session.user.id as string),
       },
       include: {
         products: true,

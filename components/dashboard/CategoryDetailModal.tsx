@@ -24,9 +24,9 @@ import ProductItem from "./ProductItem";
 import ConfirmationModal from "./ConfirmationModal";
 
 interface Product {
-  id: string;
+  id: number;
   name: string;
-  categoryId: string;
+  categoryId: number;
   description?: string | null;
   price?: number | null;
   stock?: number | null;
@@ -35,7 +35,7 @@ interface Product {
 }
 
 interface Category {
-  id: string;
+  id: number;
   name: string;
   products: Product[];
 }
@@ -45,120 +45,128 @@ interface CategoryDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
   isDynamic: boolean;
-  onCategoryDeleted: (id: string) => void;
-  onProductDeleted: (categoryId: string, productId: string) => void;
-  onProductUpdated: (categoryId: string, updatedProduct: Product) => void;
+  onCategoryDeleted: (id: number) => void;
+  onProductDeleted: (categoryId: number, productId: number) => void;
+  onProductUpdated: (categoryId: number, updatedProduct: Product) => void;
 }
 
-function ExecutiveProductCard({ product, isDynamic }: { product: Product, isDynamic: boolean }) {
+function ExecutiveProductCard({ product, isDynamic }: { product: Product; isDynamic: boolean }) {
   const [imageIdx, setImageIdx] = useState(0);
+  const allImages = product.images?.length > 0 ? product.images : product.image ? [product.image] : [];
 
   useEffect(() => {
-    if (!isDynamic || product.images.length <= 1) {
-      setImageIdx(0);
-      return;
-    }
+    setImageIdx(0);
+    if (!isDynamic || allImages.length <= 1) return;
     const interval = setInterval(() => {
-      setImageIdx((prev) => (prev + 1) % product.images.length);
-    }, 2000);
+      setImageIdx((prev) => (prev + 1) % allImages.length);
+    }, 2500);
     return () => clearInterval(interval);
-  }, [product.images, isDynamic]);
-
-  const nextImage = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setImageIdx((prev) => (prev + 1) % product.images.length);
-  };
+  }, [allImages.length, isDynamic]);
 
   const prevImage = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setImageIdx((prev) => (prev - 1 + product.images.length) % product.images.length);
+    setImageIdx((prev) => (prev - 1 + allImages.length) % allImages.length);
+  };
+
+  const nextImage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setImageIdx((prev) => (prev + 1) % allImages.length);
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-24 items-center">
-      {/* Image Section - Takes 2/5 of the space on large screens */}
-      <div className="lg:col-span-2 aspect-square w-full max-w-[500px] mx-auto rounded-[2.5rem] overflow-hidden bg-white border-2 border-slate-100 shadow-2xl relative shrink-0 flex items-center justify-center group/img">
-        {product.images && product.images.length > 0 ? (
-          <>
-            <img src={product.images[imageIdx]} alt={product.name} className="w-full h-full object-cover transition-opacity duration-500" />
-            
-            {/* Manual Controls */}
-            {product.images.length > 1 && (
-              <>
-                <button 
-                  onClick={prevImage}
-                  className="absolute left-4 p-2 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white opacity-0 group-hover/img:opacity-100 transition-all shadow-lg"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" /></svg>
-                </button>
-                <button 
-                  onClick={nextImage}
-                  className="absolute right-4 p-2 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white opacity-0 group-hover/img:opacity-100 transition-all shadow-lg"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" /></svg>
-                </button>
-              </>
-            )}
-          </>
-        ) : product.image ? (
-          <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center w-full">
+
+      {/* ── Image panel ── */}
+      <div className="relative aspect-square w-full max-w-[520px] mx-auto rounded-3xl overflow-hidden bg-slate-100 shadow-2xl group/img flex items-center justify-center">
+        {allImages.length > 0 ? (
+          <img
+            src={allImages[imageIdx]}
+            alt={product.name}
+            className="w-full h-full object-cover transition-opacity duration-500"
+          />
         ) : (
-          <div className="text-center">
-            <svg className="w-24 h-24 text-slate-200 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="flex flex-col items-center gap-4 text-slate-300">
+            <svg className="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <span className="text-slate-400 font-black uppercase text-sm tracking-[0.3em]">
-              No Image Available
-            </span>
+            <span className="text-xs font-black uppercase tracking-[0.25em]">No Image</span>
           </div>
         )}
-        <div className="absolute top-6 right-6">
-          <Badge className="bg-slate-900 text-white font-black px-6 py-3 text-xl rounded-xl shadow-lg border-none">
-            ${product.price?.toLocaleString(undefined, {minimumFractionDigits: 2}) || "0.00"}
-          </Badge>
+
+        {/* Price badge */}
+        <div className="absolute top-5 right-5">
+          <span className="bg-slate-900 text-white font-black px-5 py-2.5 text-lg rounded-2xl shadow-xl">
+            ${product.price?.toLocaleString(undefined, { minimumFractionDigits: 2 }) ?? "0.00"}
+          </span>
         </div>
-        {product.images.length > 1 && (
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {product.images.map((_, i) => (
-              <div key={i} className={`w-1.5 h-1.5 rounded-full transition-all ${i === imageIdx ? 'bg-brand-primary w-4' : 'bg-slate-200'}`} />
-            ))}
-          </div>
+
+        {/* Image nav buttons — only when multiple images */}
+        {allImages.length > 1 && (
+          <>
+            <button
+              onClick={prevImage}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              onClick={nextImage}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            {/* Dot indicators */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
+              {allImages.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={(e) => { e.stopPropagation(); setImageIdx(i); }}
+                  className={`h-1.5 rounded-full transition-all ${i === imageIdx ? "w-5 bg-white" : "w-1.5 bg-white/40"}`}
+                />
+              ))}
+            </div>
+          </>
         )}
       </div>
 
-      {/* Info Section - Takes 3/5 of the space on large screens */}
-      <div className="lg:col-span-3 flex flex-col justify-center space-y-10 py-8 min-h-[500px]">
-        <div className="space-y-5">
-          <div className="inline-block">
-            <Badge variant="outline" className="border-slate-200 text-slate-500 font-bold px-5 py-2 text-xs uppercase tracking-[0.2em] rounded-lg bg-slate-50 shadow-sm">
-              Category Asset
-            </Badge>
-          </div>
-          <h4 className="text-5xl lg:text-[5.5rem] font-black text-slate-900 leading-[1] tracking-tight pb-2">
-            {product.name}
-          </h4>
-        </div>
+      {/* ── Info panel ── */}
+      <div className="flex flex-col justify-center gap-8">
 
-        <div className="grid grid-cols-2 gap-12 border-y border-slate-100 py-10">
-          <div className="space-y-3">
-            <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Current Inventory</p>
-            <p className={`text-5xl font-black ${product.stock && product.stock > 0 ? 'text-slate-800' : 'text-rose-600'}`}>
-              {product.stock || 0} <span className="text-2xl text-slate-400 font-bold ml-1">Units</span>
+        {/* Product name */}
+        <h4 className="text-5xl lg:text-7xl font-black text-slate-900 leading-[0.95] tracking-tight">
+          {product.name}
+        </h4>
+
+        {/* Stats row */}
+        <div className="grid grid-cols-2 gap-8 border-y border-slate-100 py-8">
+          <div className="space-y-2">
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Current Inventory</p>
+            <p className={`text-5xl font-black leading-none ${(product.stock ?? 0) > 0 ? "text-slate-800" : "text-rose-500"}`}>
+              {product.stock ?? 0}
+              <span className="text-xl font-bold text-slate-400 ml-2">Units</span>
             </p>
           </div>
-          <div className="space-y-3">
-            <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Unit Valuation</p>
-            <p className="text-5xl font-black text-slate-800">
-              ${product.price?.toLocaleString() || "0.00"}
+          <div className="space-y-2">
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Unit Valuation</p>
+            <p className="text-5xl font-black text-slate-800 leading-none">
+              ${product.price?.toLocaleString() ?? "0"}
             </p>
           </div>
         </div>
 
-        <div className="pr-8">
-          <span className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] block mb-5">Internal Memo / Description</span>
-          <div className="bg-slate-50/80 rounded-3xl p-10 border border-slate-100 shadow-inner">
-            <p className="text-slate-600 font-medium leading-relaxed text-xl">
-              {product.description || "Analytical data for this record has not been populated."}
+        {/* Description */}
+        <div>
+          <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-3">
+            Internal Memo / Description
+          </p>
+          <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+            <p className="text-slate-500 font-medium leading-relaxed text-base">
+              {product.description || "No description has been added for this product."}
             </p>
           </div>
         </div>
@@ -215,7 +223,7 @@ export default function CategoryDetailModal({
                   </span>
                   <div className="w-1.5 h-1.5 rounded-full bg-brand-primary"></div>
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-widest" title={category.id}>
-                    Master Record ID: {category.id.slice(-8)}
+                    Master Record ID: #{category.id}
                   </span>
                 </div>
               </div>
@@ -278,21 +286,31 @@ export default function CategoryDetailModal({
             </ScrollArea>
           </TabsContent>
 
-          {/* Carousel View */}
-          <TabsContent value="carousel" className="flex-1 overflow-y-auto m-0 p-0 flex flex-col bg-white outline-none">
-            <div className="flex-1 flex items-center justify-center p-6 md:p-12 lg:p-24 min-h-0">
-              <Carousel setApi={setApi} className="w-full max-w-[95vw] xl:max-w-[85vw] mx-auto">
-                <CarouselContent className="items-center">
+          {/* Carousel / Executive Showcase View */}
+          <TabsContent value="carousel" className="flex-1 overflow-y-auto m-0 p-0 bg-white outline-none">
+            <div className="relative flex items-center justify-center min-h-full px-16 py-12">
+              <Carousel setApi={setApi} className="w-full max-w-5xl mx-auto">
+                <CarouselContent>
                   {allProducts.map((product) => (
-                    <CarouselItem key={product.id} className="pt-4 pb-4">
+                    <CarouselItem key={product.id}>
                       <ExecutiveProductCard product={product} isDynamic={isDynamic} />
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <div className="hidden lg:block">
-                  <CarouselPrevious className="bg-transparent hover:bg-slate-100/50 text-slate-400 hover:text-slate-900 border-none shadow-none -left-6 lg:-left-16 w-16 h-16 rounded-full transition-all z-50" />
-                  <CarouselNext className="bg-transparent hover:bg-slate-100/50 text-slate-400 hover:text-slate-900 border-none shadow-none -right-6 lg:-right-16 w-16 h-16 rounded-full transition-all z-50" />
-                </div>
+
+                {/* Edge navigation arrows */}
+                <CarouselPrevious className="
+                  -left-14 w-12 h-12 rounded-full
+                  bg-white hover:bg-slate-50 border border-slate-200
+                  text-slate-500 hover:text-slate-900
+                  shadow-md transition-all
+                " />
+                <CarouselNext className="
+                  -right-14 w-12 h-12 rounded-full
+                  bg-white hover:bg-slate-50 border border-slate-200
+                  text-slate-500 hover:text-slate-900
+                  shadow-md transition-all
+                " />
               </Carousel>
             </div>
           </TabsContent>

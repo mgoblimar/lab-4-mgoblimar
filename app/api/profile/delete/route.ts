@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
       return new Response("Unauthorized", { status: 401 });
     }
 
-    const userId = session.user.id;
+    const userId = parseInt(session.user.id as string);
 
     // 1. Verify Password (if user has one set)
     const user = await prisma.user.findUnique({
@@ -84,7 +84,14 @@ export async function POST(req: NextRequest) {
       await supabase.storage.from('profile-lab-4-images').remove(profileFilesToDelete);
     }
 
-    // 4. Delete User from Database (Cascade will handle Category/Product/Account/Session records)
+    // 4. Delete Cart items + Cart (no cascade set on Cart_userId_fkey)
+    const userCart = await prisma.cart.findUnique({ where: { userId } });
+    if (userCart) {
+      await prisma.cartItem.deleteMany({ where: { cartId: userCart.id } });
+      await prisma.cart.delete({ where: { id: userCart.id } });
+    }
+
+    // 5. Delete User from Database (Cascade will handle Category/Product/Account/Session records)
     await prisma.user.delete({
       where: { id: userId }
     });

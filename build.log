@@ -1,0 +1,243 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+time="2026-04-20T23:19:05+08:00" level=warning msg="D:\\Developer\\CS Project\\CS121\\lab-4-mgoblimar\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image lab-4-mgoblimar-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 579B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.98kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 ...
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 DONE 1.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 234B done
+#5 DONE 0.0s
+
+#6 [deps 1/7] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 7.95kB 0.0s done
+#7 DONE 0.0s
+
+#8 [deps 2/7] RUN apk add --no-cache libc6-compat python3 make g++
+#8 1.909 ( 1/32) Installing libstdc++-dev (15.2.0-r2)
+#8 ...
+
+#9 [builder 2/6] RUN apk add --no-cache libc6-compat
+#9 1.915 (1/3) Installing musl-obstack (1.2.3-r2)
+#9 1.954 (2/3) Installing libucontext (1.3.3-r0)
+#9 1.999 (3/3) Installing gcompat (1.1.0-r4)
+#9 2.079 OK: 11.0 MiB in 21 packages
+#9 DONE 2.3s
+
+#10 [builder 3/6] WORKDIR /app
+#10 DONE 0.1s
+
+#8 [deps 2/7] RUN apk add --no-cache libc6-compat python3 make g++
+#8 2.420 ( 2/32) Installing jansson (2.14.1-r0)
+#8 2.461 ( 3/32) Installing zstd-libs (1.5.7-r2)
+#8 2.531 ( 4/32) Installing binutils (2.45.1-r0)
+#8 2.817 ( 5/32) Installing libgomp (15.2.0-r2)
+#8 ...
+
+#11 [runner  4/14] RUN addgroup --system --gid 1001 nodejs &&     adduser --system --uid 1001 nextjs
+#11 DONE 0.5s
+
+#8 [deps 2/7] RUN apk add --no-cache libc6-compat python3 make g++
+#8 2.866 ( 6/32) Installing libatomic (15.2.0-r2)
+#8 2.903 ( 7/32) Installing gmp (6.3.0-r4)
+#8 2.952 ( 8/32) Installing isl26 (0.26-r1)
+#8 3.035 ( 9/32) Installing mpfr4 (4.2.2-r0)
+#8 3.092 (10/32) Installing mpc1 (1.3.1-r1)
+#8 3.133 (11/32) Installing gcc (15.2.0-r2)
+#8 7.309 (12/32) Installing musl-dev (1.2.5-r23)
+#8 7.588 (13/32) Installing g++ (15.2.0-r2)
+#8 8.780 (14/32) Installing musl-obstack (1.2.3-r2)
+#8 8.820 (15/32) Installing libucontext (1.3.3-r0)
+#8 8.859 (16/32) Installing gcompat (1.1.0-r4)
+#8 8.904 (17/32) Installing make (4.4.1-r3)
+#8 8.949 (18/32) Installing libbz2 (1.0.8-r6)
+#8 8.990 (19/32) Installing libexpat (2.7.5-r0)
+#8 9.029 (20/32) Installing libffi (3.5.2-r0)
+#8 9.067 (21/32) Installing gdbm (1.26-r0)
+#8 9.106 (22/32) Installing xz-libs (5.8.2-r0)
+#8 9.153 (23/32) Installing mpdecimal (4.0.1-r0)
+#8 9.197 (24/32) Installing ncurses-terminfo-base (6.5_p20251123-r0)
+#8 9.245 (25/32) Installing libncursesw (6.5_p20251123-r0)
+#8 9.295 (26/32) Installing libpanelw (6.5_p20251123-r0)
+#8 9.332 (27/32) Installing readline (8.3.1-r0)
+#8 9.377 (28/32) Installing sqlite-libs (3.51.2-r0)
+#8 9.489 (29/32) Installing python3 (3.12.13-r0)
+#8 10.12 (30/32) Installing python3-pycache-pyc0 (3.12.13-r0)
+#8 10.49 (31/32) Installing pyc (3.12.13-r0)
+#8 10.49 (32/32) Installing python3-pyc (3.12.13-r0)
+#8 10.49 Executing busybox-1.37.0-r30.trigger
+#8 10.51 OK: 301.3 MiB in 50 packages
+#8 DONE 10.8s
+
+#12 [deps 3/7] WORKDIR /app
+#12 DONE 0.1s
+
+#13 [deps 4/7] COPY package.json package-lock.json* ./
+#13 DONE 0.1s
+
+#14 [deps 5/7] RUN npm ci --legacy-peer-deps
+#14 7.870 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+#14 46.98 
+#14 46.98 added 787 packages, and audited 788 packages in 47s
+#14 46.98 
+#14 46.98 246 packages are looking for funding
+#14 46.98   run `npm fund` for details
+#14 47.17 
+#14 47.17 14 vulnerabilities (5 moderate, 9 high)
+#14 47.17 
+#14 47.17 To address issues that do not require attention, run:
+#14 47.17   npm audit fix
+#14 47.17 
+#14 47.17 To address all issues (including breaking changes), run:
+#14 47.17   npm audit fix --force
+#14 47.17 
+#14 47.17 Run `npm audit` for details.
+#14 47.18 npm notice
+#14 47.18 npm notice New major version of npm available! 10.8.2 -> 11.12.1
+#14 47.18 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.1
+#14 47.18 npm notice To update run: npm install -g npm@11.12.1
+#14 47.18 npm notice
+#14 DONE 47.8s
+
+#15 [deps 6/7] COPY prisma ./prisma
+#15 DONE 0.5s
+
+#16 [deps 7/7] RUN npx prisma generate
+#16 2.027 Prisma schema loaded from prisma/schema.prisma
+#16 2.493 
+#16 2.493 Γ£ö Generated Prisma Client (v6.19.2) to ./node_modules/@prisma/client in 161ms
+#16 2.493 
+#16 2.493 Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+#16 2.493 
+#16 2.493 Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+#16 2.493 
+#16 DONE 2.6s
+
+#17 [builder 4/6] COPY --from=deps /app/node_modules ./node_modules
+#17 DONE 12.2s
+
+#18 [builder 5/6] COPY . .
+#18 DONE 0.5s
+
+#19 [builder 6/6] RUN npm run build
+#19 0.728 
+#19 0.728 > my-app@0.1.0 build
+#19 0.728 > next build
+#19 0.728 
+#19 1.859 ΓÜá `eslint` configuration in next.config.ts is no longer supported. See more info here: https://nextjs.org/docs/app/api-reference/cli/next#next-lint-options
+#19 1.868 ΓÜá Invalid next.config.ts options detected: 
+#19 1.868 ΓÜá     Unrecognized key(s) in object: 'eslint'
+#19 1.868 ΓÜá See more info here: https://nextjs.org/docs/messages/invalid-next-config
+#19 1.886 Γû▓ Next.js 16.1.6 (Turbopack)
+#19 1.886 
+#19 1.890 ΓÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+#19 1.932   Creating an optimized production build ...
+#19 16.55 Γ£ô Compiled successfully in 12.6s
+#19 16.61   Skipping validation of types
+#19 16.79   Collecting page data using 15 workers ...
+#19 18.50   Generating static pages using 15 workers (0/20) ...
+#19 18.64   Generating static pages using 15 workers (5/20) 
+#19 18.89   Generating static pages using 15 workers (10/20) 
+#19 19.07   Generating static pages using 15 workers (15/20) 
+#19 19.18 Γ£ô Generating static pages using 15 workers (20/20) in 678.2ms
+#19 19.19   Finalizing page optimization ...
+#19 20.08 
+#19 20.08 Route (app)
+#19 20.08 Γöî Γùï /
+#19 20.08 Γö£ Γùï /_not-found
+#19 20.08 Γö£ ╞Æ /api/auth/[...nextauth]
+#19 20.08 Γö£ ╞Æ /api/auth/verify-email/confirm
+#19 20.08 Γö£ ╞Æ /api/auth/verify-email/send
+#19 20.08 Γö£ ╞Æ /api/category
+#19 20.08 Γö£ ╞Æ /api/category/[id]
+#19 20.08 Γö£ ╞Æ /api/login
+#19 20.08 Γö£ ╞Æ /api/me
+#19 20.08 Γö£ ╞Æ /api/product
+#19 20.08 Γö£ ╞Æ /api/product/[id]
+#19 20.08 Γö£ ╞Æ /api/profile
+#19 20.08 Γö£ ╞Æ /api/profile-image
+#19 20.08 Γö£ ╞Æ /api/profile/delete
+#19 20.08 Γö£ ╞Æ /api/register
+#19 20.08 Γö£ Γùï /dashboard
+#19 20.08 Γö£ Γùï /login
+#19 20.08 Γö£ Γùï /profile
+#19 20.08 Γö£ Γùï /signup
+#19 20.08 Γö£ Γùï /verify-email
+#19 20.08 Γöö Γùï /verify-pending
+#19 20.08 
+#19 20.08 
+#19 20.08 ╞Æ Proxy (Middleware)
+#19 20.08 
+#19 20.08 Γùï  (Static)   prerendered as static content
+#19 20.08 ╞Æ  (Dynamic)  server-rendered on demand
+#19 20.08 
+#19 20.30 npm notice
+#19 20.30 npm notice New major version of npm available! 10.8.2 -> 11.12.1
+#19 20.30 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.1
+#19 20.30 npm notice To update run: npm install -g npm@11.12.1
+#19 20.30 npm notice
+#19 DONE 20.5s
+
+#20 [runner  5/14] COPY --from=builder /app/public ./public
+#20 DONE 0.1s
+
+#21 [runner  6/14] COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+#21 DONE 1.2s
+
+#22 [runner  7/14] COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+#22 DONE 0.1s
+
+#23 [runner  8/14] COPY --from=builder /app/prisma ./prisma
+#23 DONE 0.1s
+
+#24 [runner  9/14] COPY --from=deps /app/node_modules/.prisma ./node_modules/.prisma
+#24 DONE 0.2s
+
+#25 [runner 10/14] COPY --from=deps /app/node_modules/@prisma ./node_modules/@prisma
+#25 DONE 1.3s
+
+#26 [runner 11/14] COPY --from=deps /app/node_modules/prisma ./node_modules/prisma
+#26 DONE 0.8s
+
+#27 [runner 12/14] COPY --from=deps /app/node_modules/.bin ./node_modules/.bin
+#27 DONE 0.1s
+
+#28 [runner 13/14] COPY docker-entrypoint.sh ./
+#28 DONE 0.1s
+
+#29 [runner 14/14] RUN chmod +x docker-entrypoint.sh
+#29 DONE 0.5s
+
+#30 exporting to image
+#30 exporting layers
+#30 exporting layers 8.0s done
+#30 exporting manifest sha256:f72e84d72cabdcdac4148c572b5683e079163500898f95a2073909a8ab890b1a 0.0s done
+#30 exporting config sha256:0c18a2942b5ec03496bde3894121dcc8e01f1b2cd5c70c6cbae142e0a850d37a 0.0s done
+#30 exporting attestation manifest sha256:6ff4a3d259b5f97fbe963496b3c9287a8dcc2c50ef87bad462d66467a7658416 0.0s done
+#30 exporting manifest list sha256:43e830cb97da23ac086a4a96e05985a79ec92e0112dc7c8e060c23dab0780b11 0.0s done
+#30 naming to docker.io/library/lab-4-mgoblimar-app:latest
+#30 naming to docker.io/library/lab-4-mgoblimar-app:latest done
+#30 unpacking to docker.io/library/lab-4-mgoblimar-app:latest
+#30 unpacking to docker.io/library/lab-4-mgoblimar-app:latest 8.3s done
+#30 DONE 16.5s
+
+#31 resolving provenance for metadata file
+#31 DONE 0.1s
+ Image lab-4-mgoblimar-app Built 

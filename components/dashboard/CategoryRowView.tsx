@@ -11,9 +11,9 @@ import {
 } from "@/components/ui/tooltip";
 
 interface Product {
-  id: string;
+  id: number;
   name: string;
-  categoryId: string;
+  categoryId: number;
   description?: string | null;
   price?: number | null;
   stock?: number | null;
@@ -22,7 +22,7 @@ interface Product {
 }
 
 interface Category {
-  id: string;
+  id: number;
   name: string;
   image?: string | null;
   products: Product[];
@@ -31,10 +31,10 @@ interface Category {
 interface CategoryRowViewProps {
   category: Category;
   isDynamic: boolean;
-  onCategoryDeleted: (id: string) => void;
-  onProductAdded: (categoryId: string, product: any) => void;
-  onProductDeleted: (categoryId: string, productId: string) => void;
-  onProductUpdated: (categoryId: string, updatedProduct: Product) => void;
+  onCategoryDeleted: (id: number) => void;
+  onProductAdded: (categoryId: number, product: any) => void;
+  onProductDeleted: (categoryId: number, productId: number) => void;
+  onProductUpdated: (categoryId: number, updatedProduct: Product) => void;
 }
 
 export default function CategoryRowView({
@@ -205,7 +205,7 @@ export default function CategoryRowView({
             </span>
             <div className="w-1 h-1 rounded-full bg-slate-200"></div>
             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-              ID: {category.id.slice(-6)}
+              ID: #{category.id}
             </span>
           </div>
         </div>

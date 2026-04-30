@@ -1,37 +1,104 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/6J1RJrvw)
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MofuBrand Inventory Management System
 
-## Getting Started
+A robust, full-stack E-commerce and Inventory Management application built with modern web technologies. This project features a complete shopping experience, from product discovery and reviews to cart management and secure checkout.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
+- **Library**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Database**: [PostgreSQL](https://www.postgresql.org/)
+- **ORM**: [Prisma](https://www.prisma.io/)
+- **Authentication**: [NextAuth.js](https://next-auth.js.org/) (Google OAuth & Credentials)
+- **Storage**: [Supabase](https://supabase.com/)
+- **Email**: [Nodemailer](https://nodemailer.com/)
+- **UI Components**: Radix UI & Lucide Icons
+
+## ✨ Key Features
+
+- **Authentication**: Secure login with Google OAuth or Email/Password credentials.
+- **Email Verification**: Mandatory email verification flow for new account registrations.
+- **Inventory Management**: Create, update, and delete categories and products.
+- **Product Gallery**: Dynamic product display with sale badges, "new" tags, and featured status.
+- **Shopping Cart**: Real-time cart management and persistent order history.
+- **Reviews**: Integrated product rating and review system.
+- **Cloud Storage**: Seamless image uploads and management using Supabase buckets.
+- **Responsive Design**: Fully optimized for mobile, tablet, and desktop views.
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- Docker (optional, for local DB/Supabase)
+- A PostgreSQL database (e.g., Supabase or local)
+
+### Environment Variables
+
+Create a `.env` file in the root directory and add the following:
+
+```env
+# Database
+DATABASE_URL="your_postgresql_url"
+DIRECT_URL="your_direct_postgresql_url"
+
+# NextAuth
+NEXTAUTH_SECRET="your_nextauth_secret"
+NEXTAUTH_URL="http://localhost:3000"
+
+# OAuth
+GOOGLE_CLIENT_ID="your_google_client_id"
+GOOGLE_CLIENT_SECRET="your_google_client_secret"
+
+# Supabase (Storage)
+NEXT_PUBLIC_SUPABASE_URL="your_supabase_url"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="your_supabase_anon_key"
+SUPABASE_SERVICE_ROLE_KEY="your_supabase_service_role_key"
+
+# Email (SMTP)
+EMAIL_SERVER_HOST="smtp.example.com"
+EMAIL_SERVER_PORT=587
+EMAIL_SERVER_USER="your_email@example.com"
+EMAIL_SERVER_PASSWORD="your_email_password"
+EMAIL_FROM="noreply@example.com"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   cd YOUR_REPO_NAME
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-## Learn More
+3. **Database Setup**:
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🐳 Docker Support
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+You can also run the entire stack locally using Docker:
 
-## Deploy on Vercel
+```bash
+# Run local environment
+npm run docker:local
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Run with local Supabase stack
+npm run docker:supabase
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 License
+
+This project is licensed under the MIT License.

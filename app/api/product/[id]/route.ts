@@ -13,9 +13,12 @@ export async function DELETE(
     const session = await getServerSession(authOptions)
     if (!session?.user?.id) return new Response('Unauthorized', { status: 401 })
 
+    const numericId = parseInt(id);
+    const userId = parseInt(session.user.id as string);
+
     // 1. Fetch the product AND its category to get names for pathing
     const product = await prisma.product.findUnique({
-      where: { id, userId: session.user.id },
+      where: { id: numericId, userId },
       include: { category: true }
     });
 
@@ -39,8 +42,8 @@ export async function DELETE(
     // 4. Delete from Database
     await prisma.product.delete({
       where: {
-        id: id,
-        userId: session.user.id,
+        id: numericId,
+        userId,
       },
     })
 
@@ -65,8 +68,8 @@ export async function PATCH(
 
     const updatedProduct = await prisma.product.update({
       where: {
-        id: id,
-        userId: session.user.id,
+        id: parseInt(id),
+        userId: parseInt(session.user.id as string),
       },
       data: {
         name,

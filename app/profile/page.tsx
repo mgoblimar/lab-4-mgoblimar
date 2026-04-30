@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 import ConfirmationModal from "@/components/dashboard/ConfirmationModal";
 
 interface UserProfile {
-  id: string;
+  id: number;
   name?: string | null;
   email?: string | null;
   image?: string | null;

@@ -7,10 +7,10 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import InventoryList from "@/components/dashboard/InventoryList";
 import { toast } from "sonner";
 
-export interface Product {  
-  id: string; 
+export interface Product {
+  id: number;
   name: string;
-  categoryId: string;
+  categoryId: number;
   description?: string | null;
   price?: number | null;
   stock?: number | null;
@@ -19,7 +19,7 @@ export interface Product {
 }
 
 export interface Category {
-  id: string;
+  id: number;
   name: string;
   image?: string | null;
   products: Product[];
@@ -62,7 +62,7 @@ export default function Dashboard() {
     setIsAddingCategory(false);
   };
 
-  const handleCategoryDeleted = (categoryId: string) => {
+  const handleCategoryDeleted = (categoryId: number) => {
     const categoryToRestore = categories.find(c => c.id === categoryId);
     if (!categoryToRestore) return;
 
@@ -93,7 +93,7 @@ export default function Dashboard() {
     });
   };
 
-  const handleProductAdded = (categoryId: string, newProduct: Product) => {
+  const handleProductAdded = (categoryId: number, newProduct: Product) => {
     setCategories((prev) =>
       prev.map((cat) =>
         cat.id === categoryId
@@ -103,7 +103,7 @@ export default function Dashboard() {
     );
   };
 
-  const handleProductDeleted = (categoryId: string, productId: string) => {
+  const handleProductDeleted = (categoryId: number, productId: number) => {
     const category = categories.find(c => c.id === categoryId);
     if (!category) return;
     const productToRestore = category.products.find(p => p.id === productId);
@@ -148,7 +148,7 @@ export default function Dashboard() {
     });
   };
 
-  const handleProductUpdated = (categoryId: string, updatedProduct: Product) => {
+  const handleProductUpdated = (categoryId: number, updatedProduct: Product) => {
     setCategories((prev) =>
       prev.map((cat) =>
         cat.id === categoryId

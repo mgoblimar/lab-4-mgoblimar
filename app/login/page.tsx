@@ -35,6 +35,11 @@ export default function LoginPage() {
       });
 
       if (res?.error) {
+        if (res.error === "EmailNotVerified") {
+          // Redirect to verification page so they can resend the email
+          router.push(`/verify-email?email=${encodeURIComponent(email)}`);
+          return;
+        }
         setEmail("");
         setPassword("");
         setError("Invalid credentials");
